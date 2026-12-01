@@ -112,7 +112,6 @@ class WealthAndEmploymentDetails(BaseModel):
             "healthcare",
             "legal_services",
             "manufacturing",
-            "other",
             "sales",
             "science_engineering",
             "technology",
