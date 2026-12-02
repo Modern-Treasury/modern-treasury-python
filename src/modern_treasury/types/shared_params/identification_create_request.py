@@ -270,6 +270,7 @@ class IdentificationCreateRequest(TypedDict, total=False):
             "uz_inn",
             "uz_pin",
             "vg_crn",
+            "visa",
             "vn_tin",
             "xk_fn",
             "za_trn",
