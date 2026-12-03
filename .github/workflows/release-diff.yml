@@ -1,0 +1,91 @@
+name: SDK Release Diff
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: release-diff-${{ github.event.pull_request.number }}
+
+jobs:
+  release-diff:
+    if: >-
+      github.repository == 'Modern-Treasury/modern-treasury-python' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      startsWith(github.head_ref, 'release-please--')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Render SDK release diff
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          import subprocess
+          from urllib.parse import quote
+
+          def git(*args):
+              return subprocess.check_output(["git", *args]).decode("utf-8", errors="replace")
+
+          base = os.environ["BASE_SHA"]
+          tag = git("describe", "--tags", "--abbrev=0", base).strip()
+          compare = f'{os.environ["GITHUB_SERVER_URL"]}/{os.environ["GITHUB_REPOSITORY"]}/compare/{quote(tag, safe="")}...{base}'
+          summary = git("diff", "--shortstat", tag, base).strip() or "No files changed."
+          diff = git(
+              "diff", "--no-color", "--no-ext-diff", "--no-textconv", tag, base, "--",
+              "src/modern_treasury/types/",
+              "src/modern_treasury/resources/",
+              "src/modern_treasury/_client.py",
+              "src/modern_treasury/__init__.py",
+          )
+
+          header = (
+              "<!-- sdk-release-diff -->\n"
+              "### SDK changes in this release\n\n"
+              f"[Compare {tag} to the release PR base]({compare})\n\n"
+              f"{summary}\n"
+          )
+          if not diff:
+              body = header + "\nNo changes in the selected SDK API paths.\n"
+          else:
+              header += "\n<details>\n<summary>SDK API diff</summary>\n\n~~~diff\n"
+              footer = "\n~~~\n\n</details>\n"
+              note = f"\nThe SDK API diff was truncated. [View the full comparison]({compare}).\n"
+              limit = 65_000
+              if len((header + diff + footer).encode("utf-8")) > limit:
+                  budget = limit - len((header + footer + note).encode("utf-8"))
+                  diff = diff.encode("utf-8")[:budget].decode("utf-8", errors="ignore")
+                  diff = diff.rsplit("\n", 1)[0]
+                  footer += note
+              body = header + diff + footer
+
+          (Path(os.environ["RUNNER_TEMP"]) / "release-diff.md").write_text(body, encoding="utf-8")
+          PY
+
+      - name: Upsert release diff comment
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          comments="repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/comments"
+          body="$RUNNER_TEMP/release-diff.md"
+          comment_id=$(gh api --paginate "$comments" --jq '
+            .[] | select(.user.login == "github-actions[bot]" and
+              (.body | startswith("<!-- sdk-release-diff -->"))) | .id
+          ' | sed -n '1p')
+          if [[ -n "$comment_id" ]]; then
+            gh api --method PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$comment_id" -F "body=@$body" --silent
+          else
+            gh api --method POST "$comments" -F "body=@$body" --silent
+          fi

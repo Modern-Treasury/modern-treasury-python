@@ -13,7 +13,7 @@ __all__ = ["EmbeddableFlow", "Options", "OptionsUnionMember0", "OptionsUnionMemb
 class OptionsUnionMember0(BaseModel):
     legal_entity_id: str
 
-    type: Literal["individual"]
+    type: Literal["individual", "business"]
 
     return_url: Optional[str] = None
 
