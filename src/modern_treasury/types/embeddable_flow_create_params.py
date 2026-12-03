@@ -93,7 +93,7 @@ class OptionsPaymentFlowCreateRequest(TypedDict, total=False):
 
 
 class OptionsUnionMember2(TypedDict, total=False):
-    type: Required[Literal["individual"]]
+    type: Required[Literal["individual", "business"]]
 
     return_url: str
     """The URL you want your customer redirected to upon completing the flow.

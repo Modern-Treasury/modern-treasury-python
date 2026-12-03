@@ -119,7 +119,6 @@ class WealthAndEmploymentDetailsParam(TypedDict, total=False):
                 "healthcare",
                 "legal_services",
                 "manufacturing",
-                "other",
                 "sales",
                 "science_engineering",
                 "technology",
