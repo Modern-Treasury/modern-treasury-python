@@ -115,7 +115,7 @@ class TestLegalEntityAssociations:
                         "title": "title",
                     }
                 ],
-                "legal_entity_type": "business",
+                "legal_entity_type": "individual",
                 "legal_structure": "corporation",
                 "listed_exchange": "listed_exchange",
                 "metadata": {
@@ -360,7 +360,7 @@ class TestAsyncLegalEntityAssociations:
                         "title": "title",
                     }
                 ],
-                "legal_entity_type": "business",
+                "legal_entity_type": "individual",
                 "legal_structure": "corporation",
                 "listed_exchange": "listed_exchange",
                 "metadata": {

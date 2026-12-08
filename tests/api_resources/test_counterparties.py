@@ -252,7 +252,7 @@ class TestCounterparties:
                             "intended_use": "intended_use",
                             "last_name": "last_name",
                             "legal_entity_associations": [],
-                            "legal_entity_type": "business",
+                            "legal_entity_type": "individual",
                             "legal_structure": "corporation",
                             "listed_exchange": "listed_exchange",
                             "metadata": {
@@ -894,7 +894,7 @@ class TestAsyncCounterparties:
                             "intended_use": "intended_use",
                             "last_name": "last_name",
                             "legal_entity_associations": [],
-                            "legal_entity_type": "business",
+                            "legal_entity_type": "individual",
                             "legal_structure": "corporation",
                             "listed_exchange": "listed_exchange",
                             "metadata": {
