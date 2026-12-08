@@ -104,7 +104,7 @@ class LegalEntityCreateParams(TypedDict, total=False):
     """An individual's last name."""
 
     legal_entity_associations: Optional[Iterable["LegalEntityAssociationInlineCreate"]]
-    """The legal entity associations and its child legal entities."""
+    """Associations linking this business to individual children."""
 
     legal_structure: Optional[
         Literal[

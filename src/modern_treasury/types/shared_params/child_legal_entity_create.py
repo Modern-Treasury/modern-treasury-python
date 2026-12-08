@@ -183,10 +183,10 @@ class ChildLegalEntityCreate(TypedDict, total=False):
     """An individual's last name."""
 
     legal_entity_associations: Optional[Iterable["LegalEntityAssociationInlineCreate"]]
-    """The legal entity associations and its child legal entities."""
+    """Do not specify associations under a child legal entity."""
 
-    legal_entity_type: Literal["business", "individual"]
-    """The type of legal entity."""
+    legal_entity_type: Literal["individual"]
+    """The child legal entity type. Must be individual."""
 
     legal_structure: Optional[
         Literal[
