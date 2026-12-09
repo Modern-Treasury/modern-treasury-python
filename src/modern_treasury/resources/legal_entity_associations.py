@@ -64,9 +64,10 @@ class LegalEntityAssociations(SyncAPIResource):
         Args:
           parent_legal_entity_id: The ID of the parent legal entity. This must be a business legal entity.
 
-          child_legal_entity: The child legal entity.
+          child_legal_entity: A new individual legal entity to create inline. Do not include associations
+              under the child.
 
-          child_legal_entity_id: The ID of the child legal entity.
+          child_legal_entity_id: The ID of an existing individual legal entity.
 
           ownership_percentage: The child entity's ownership percentage iff they are a beneficial owner.
 
@@ -189,9 +190,10 @@ class AsyncLegalEntityAssociations(AsyncAPIResource):
         Args:
           parent_legal_entity_id: The ID of the parent legal entity. This must be a business legal entity.
 
-          child_legal_entity: The child legal entity.
+          child_legal_entity: A new individual legal entity to create inline. Do not include associations
+              under the child.
 
-          child_legal_entity_id: The ID of the child legal entity.
+          child_legal_entity_id: The ID of an existing individual legal entity.
 
           ownership_percentage: The child entity's ownership percentage iff they are a beneficial owner.
 

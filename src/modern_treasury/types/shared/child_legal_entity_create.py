@@ -180,10 +180,10 @@ class ChildLegalEntityCreate(BaseModel):
     """An individual's last name."""
 
     legal_entity_associations: Optional[List["LegalEntityAssociationInlineCreate"]] = None
-    """The legal entity associations and its child legal entities."""
+    """Do not specify associations under a child legal entity."""
 
-    legal_entity_type: Optional[Literal["business", "individual"]] = None
-    """The type of legal entity."""
+    legal_entity_type: Optional[Literal["individual"]] = None
+    """The child legal entity type. Must be individual."""
 
     legal_structure: Optional[
         Literal[

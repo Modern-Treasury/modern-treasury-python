@@ -14,10 +14,13 @@ class LegalEntityAssociationInlineCreate(BaseModel):
     relationship_types: List[Literal["authorized_signer", "beneficial_owner", "control_person"]]
 
     child_legal_entity: Optional["ChildLegalEntityCreate"] = None
-    """The child legal entity."""
+    """A new individual legal entity to create inline.
+
+    Do not include associations under the child.
+    """
 
     child_legal_entity_id: Optional[str] = None
-    """The ID of the child legal entity."""
+    """The ID of an existing individual legal entity."""
 
     ownership_percentage: Optional[int] = None
     """The child entity's ownership percentage iff they are a beneficial owner."""
