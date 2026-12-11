@@ -95,6 +95,18 @@ class OptionsPaymentFlowCreateRequest(TypedDict, total=False):
 class OptionsUnionMember2(TypedDict, total=False):
     type: Required[Literal["individual", "business"]]
 
+    business_name: str
+    """Prefills the business's legal name."""
+
+    email: str
+    """Prefills the individual's or business's email address."""
+
+    first_name: str
+    """Prefills the individual's first name."""
+
+    last_name: str
+    """Prefills the individual's last name."""
+
     return_url: str
     """The URL you want your customer redirected to upon completing the flow.
 
