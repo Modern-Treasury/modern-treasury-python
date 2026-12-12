@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.85.0](https://github.com/Modern-Treasury/modern-treasury-python/compare/v1.84.0...v1.85.0) (2026-12-12)
+
+
+### Features
+
+* OpenAPI Sync: 1 schema (1 modified) ([stainless PR 152](https://github.com/Modern-Treasury/stainless/pull/152)) ([a688bd0](https://github.com/Modern-Treasury/modern-treasury-python/commit/a688bd0aeb9460c7f14ea6358d789681bc676145))
+* OpenAPI Sync: 1 schema (1 modified) ([stainless PR 155](https://github.com/Modern-Treasury/stainless/pull/155)) ([882a637](https://github.com/Modern-Treasury/modern-treasury-python/commit/882a637a32f552a9f7a72533e140676401558363))
+* OpenAPI Sync: 5 schemas (5 modified) ([stainless PR 154](https://github.com/Modern-Treasury/stainless/pull/154)) ([5594d85](https://github.com/Modern-Treasury/modern-treasury-python/commit/5594d85dd3590f7eb9d5e669a4055b1157b13be4))
+
 ## [1.84.0](https://github.com/Modern-Treasury/modern-treasury-python/compare/v1.83.0...v1.84.0) (2026-12-03)
 
 
