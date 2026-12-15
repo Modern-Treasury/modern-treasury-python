@@ -5,13 +5,15 @@ from __future__ import annotations
 from typing import List, Optional
 from typing_extensions import Literal, Required, TypedDict
 
+from .child_legal_entity_create import ChildLegalEntityCreate
+
 __all__ = ["LegalEntityAssociationInlineCreate"]
 
 
 class LegalEntityAssociationInlineCreate(TypedDict, total=False):
     relationship_types: Required[List[Literal["authorized_signer", "beneficial_owner", "control_person"]]]
 
-    child_legal_entity: "ChildLegalEntityCreate"
+    child_legal_entity: ChildLegalEntityCreate
     """A new individual legal entity to create inline.
 
     Do not include associations under the child.
@@ -25,6 +27,3 @@ class LegalEntityAssociationInlineCreate(TypedDict, total=False):
 
     title: Optional[str]
     """The job title of the child entity at the parent entity."""
-
-
-from .child_legal_entity_create import ChildLegalEntityCreate

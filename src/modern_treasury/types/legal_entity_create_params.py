@@ -14,6 +14,7 @@ from .shared_params.third_party_verification import ThirdPartyVerification
 from .shared_params.identification_create_request import IdentificationCreateRequest
 from .shared_params.legal_entity_address_create_request import LegalEntityAddressCreateRequest
 from .shared_params.legal_entity_industry_classification import LegalEntityIndustryClassification
+from .shared_params.legal_entity_association_inline_create import LegalEntityAssociationInlineCreate
 
 __all__ = [
     "LegalEntityCreateParams",
@@ -103,7 +104,7 @@ class LegalEntityCreateParams(TypedDict, total=False):
     last_name: Optional[str]
     """An individual's last name."""
 
-    legal_entity_associations: Optional[Iterable["LegalEntityAssociationInlineCreate"]]
+    legal_entity_associations: Optional[Iterable[LegalEntityAssociationInlineCreate]]
     """Associations linking this business to individual children."""
 
     legal_structure: Optional[
@@ -269,6 +270,3 @@ class TermsOfUse(TypedDict, total=False):
 
     Supports both IPv4 and IPv6 formats.
     """
-
-
-from .shared_params.legal_entity_association_inline_create import LegalEntityAssociationInlineCreate

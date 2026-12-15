@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from . import (
-    shared,
     invoice,
     bulk_result,
     legal_entity,
@@ -266,8 +265,6 @@ if _compat.PYDANTIC_V1:
     legal_entity.LegalEntity.update_forward_refs()  # type: ignore
     child_legal_entity.ChildLegalEntity.update_forward_refs()  # type: ignore
     legal_entity_association.LegalEntityAssociation.update_forward_refs()  # type: ignore
-    shared.child_legal_entity_create.ChildLegalEntityCreate.update_forward_refs()  # type: ignore
-    shared.legal_entity_association_inline_create.LegalEntityAssociationInlineCreate.update_forward_refs()  # type: ignore
 else:
     invoice.Invoice.model_rebuild(_parent_namespace_depth=0)
     payment_order.PaymentOrder.model_rebuild(_parent_namespace_depth=0)
@@ -276,7 +273,3 @@ else:
     legal_entity.LegalEntity.model_rebuild(_parent_namespace_depth=0)
     child_legal_entity.ChildLegalEntity.model_rebuild(_parent_namespace_depth=0)
     legal_entity_association.LegalEntityAssociation.model_rebuild(_parent_namespace_depth=0)
-    shared.child_legal_entity_create.ChildLegalEntityCreate.model_rebuild(_parent_namespace_depth=0)
-    shared.legal_entity_association_inline_create.LegalEntityAssociationInlineCreate.model_rebuild(
-        _parent_namespace_depth=0
-    )
