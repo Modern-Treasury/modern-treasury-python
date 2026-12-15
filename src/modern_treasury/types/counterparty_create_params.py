@@ -18,6 +18,7 @@ from .shared_params.identification_create_request import IdentificationCreateReq
 from .shared_params.ledger_account_create_request import LedgerAccountCreateRequest
 from .shared_params.legal_entity_address_create_request import LegalEntityAddressCreateRequest
 from .shared_params.legal_entity_industry_classification import LegalEntityIndustryClassification
+from .shared_params.legal_entity_association_inline_create import LegalEntityAssociationInlineCreate
 
 __all__ = [
     "CounterpartyCreateParams",
@@ -389,7 +390,7 @@ class LegalEntity(TypedDict, total=False):
     last_name: Optional[str]
     """An individual's last name."""
 
-    legal_entity_associations: Optional[Iterable["LegalEntityAssociationInlineCreate"]]
+    legal_entity_associations: Optional[Iterable[LegalEntityAssociationInlineCreate]]
     """Associations linking this business to individual children."""
 
     legal_structure: Optional[
@@ -473,6 +474,3 @@ class LegalEntity(TypedDict, total=False):
 
     website: Optional[str]
     """The entity's primary website URL."""
-
-
-from .shared_params.legal_entity_association_inline_create import LegalEntityAssociationInlineCreate
