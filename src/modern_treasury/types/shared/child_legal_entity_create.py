@@ -1,7 +1,5 @@
 # File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
-from __future__ import annotations
-
 from typing import Dict, List, Optional
 from datetime import date, datetime
 from typing_extensions import Literal
@@ -179,9 +177,6 @@ class ChildLegalEntityCreate(BaseModel):
     last_name: Optional[str] = None
     """An individual's last name."""
 
-    legal_entity_associations: Optional[List["LegalEntityAssociationInlineCreate"]] = None
-    """Do not specify associations under a child legal entity."""
-
     legal_entity_type: Optional[Literal["individual"]] = None
     """The child legal entity type. Must be individual."""
 
@@ -259,6 +254,3 @@ class ChildLegalEntityCreate(BaseModel):
 
     website: Optional[str] = None
     """The entity's primary website URL."""
-
-
-from .legal_entity_association_inline_create import LegalEntityAssociationInlineCreate

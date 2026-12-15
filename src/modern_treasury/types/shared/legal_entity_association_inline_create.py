@@ -1,11 +1,10 @@
 # File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
-from __future__ import annotations
-
 from typing import List, Optional
 from typing_extensions import Literal
 
 from ..._models import BaseModel
+from .child_legal_entity_create import ChildLegalEntityCreate
 
 __all__ = ["LegalEntityAssociationInlineCreate"]
 
@@ -13,7 +12,7 @@ __all__ = ["LegalEntityAssociationInlineCreate"]
 class LegalEntityAssociationInlineCreate(BaseModel):
     relationship_types: List[Literal["authorized_signer", "beneficial_owner", "control_person"]]
 
-    child_legal_entity: Optional["ChildLegalEntityCreate"] = None
+    child_legal_entity: Optional[ChildLegalEntityCreate] = None
     """A new individual legal entity to create inline.
 
     Do not include associations under the child.
@@ -27,6 +26,3 @@ class LegalEntityAssociationInlineCreate(BaseModel):
 
     title: Optional[str] = None
     """The job title of the child entity at the parent entity."""
-
-
-from .child_legal_entity_create import ChildLegalEntityCreate
