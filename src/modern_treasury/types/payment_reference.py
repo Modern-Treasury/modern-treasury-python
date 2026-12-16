@@ -113,6 +113,7 @@ class PaymentReference(BaseModel):
         "usbank_payment_id",
         "usbank_pending_rtp_payment_id",
         "usbank_posted_rtp_payment_id",
+        "usbank_wire_application_reference",
         "wells_fargo_end_to_end_id",
         "wells_fargo_payment_id",
         "wells_fargo_trace_number",
