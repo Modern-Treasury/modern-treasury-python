@@ -247,6 +247,7 @@ class IdentificationUpdateParams(TypedDict, total=False):
         "vg_crn",
         "visa",
         "vn_tin",
+        "work_permit",
         "xk_fn",
         "za_trn",
         "za_vat",
